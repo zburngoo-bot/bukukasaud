@@ -28,8 +28,8 @@ jobs:
           check "Tempat riwayat admin" "https://jsonstorage.com/Uhl_oJUDFqwtIS?t=$(date +%s)"
           check "Sheet KAS" "https://docs.google.com/spreadsheets/d/1L723Gi-EKi2ekO2oilwr2T57AAZpyLeptnHfrnrVYJc/gviz/tq?gid=2059761791&headers=1&tqx=out:csv"
           check "Sheet Bukber" "https://docs.google.com/spreadsheets/d/127NjS8TorTDxr-GzDZo1M33x_ay4yBy1C0SEre5bDNQ/gviz/tq?gid=0&headers=1&tqx=out:csv"
-          PIN=$(curl -sS -L --max-time 40 -X POST -H 'content-type: application/json' -d '{"pin":"salah","action":"read"}' "https://script.google.com/macros/s/AKfycbz6G4Nn8Ip5AjIEgJKQXAvllfiV4nPo53pf9iKayraU_Su5BT8XRqPJwsTW4bBglwxQGw/exec" || true)
-          case "$PIN" in *'"ok":false'*) echo "OK    Skrip Google (PIN uji ditolak)" | tee -a "$OUT";; *) echo "GAGAL Skrip Google" | tee -a "$OUT"; FAIL=1;; esac
+          APPS=$(node -e 'fetch("https://script.google.com/macros/s/AKfycbz6G4Nn8Ip5AjIEgJKQXAvllfiV4nPo53pf9iKayraU_Su5BT8XRqPJwsTW4bBglwxQGw/exec",{method:"POST",body:JSON.stringify({pin:"salah",action:"read"})}).then(r=>r.text()).then(t=>console.log(t)).catch(()=>process.exit(1))' || true)
+          case "$APPS" in *'"ok":false'*) echo "OK    Skrip Google (PIN uji ditolak)" | tee -a "$OUT";; *) echo "GAGAL Skrip Google" | tee -a "$OUT"; FAIL=1;; esac
           HIST=$(curl -sS -L --max-time 40 "https://bukukasaud.vercel.app/api/log?t=$(date +%s)" || true)
           case "$HIST" in *'"ok":true'*) echo "OK    Isi riwayat admin terbaca" | tee -a "$OUT";; *) echo "GAGAL Isi riwayat admin" | tee -a "$OUT"; FAIL=1;; esac
           echo "HASIL=$FAIL" >> "$OUT"

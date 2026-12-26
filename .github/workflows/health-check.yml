@@ -1,0 +1,43 @@
+name: health-check
+on:
+  schedule:
+    - cron: '23 2 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Periksa web dan layanan pendukung
+        run: |
+          set -u
+          STAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          OUT="health.txt"
+          FAIL=0
+          echo "Cek terakhir: $STAMP" > "$OUT"
+          check() {
+            local name="$1" url="$2" code
+            code=$(curl -sS -L -o /dev/null -w '%{http_code}' --max-time 40 "$url" || echo 000)
+            if [ "$code" = "200" ]; then echo "OK    $name ($code)" | tee -a "$OUT"; else echo "GAGAL $name ($code)" | tee -a "$OUT"; FAIL=1; fi
+          }
+          check "Web anggota" "https://zburngoo-bot.github.io/kasaud/"
+          check "Web admin" "https://zburngoo-bot.github.io/bukukasaud/"
+          check "Layanan riwayat admin" "https://bukukasaud.vercel.app/api/log?t=$(date +%s)"
+          check "Tempat riwayat admin" "https://jsonstorage.com/Uhl_oJUDFqwtIS?t=$(date +%s)"
+          check "Sheet KAS" "https://docs.google.com/spreadsheets/d/1L723Gi-EKi2ekO2oilwr2T57AAZpyLeptnHfrnrVYJc/gviz/tq?gid=2059761791&headers=1&tqx=out:csv"
+          check "Sheet Bukber" "https://docs.google.com/spreadsheets/d/127NjS8TorTDxr-GzDZo1M33x_ay4yBy1C0SEre5bDNQ/gviz/tq?gid=0&headers=1&tqx=out:csv"
+          PIN=$(curl -sS -L --max-time 40 -X POST -H 'content-type: application/json' -d '{"pin":"salah","action":"read"}' "https://script.google.com/macros/s/AKfycbz6G4Nn8Ip5AjIEgJKQXAvllfiV4nPo53pf9iKayraU_Su5BT8XRqPJwsTW4bBglwxQGw/exec" || true)
+          case "$PIN" in *'"ok":false'*) echo "OK    Skrip Google (PIN uji ditolak)" | tee -a "$OUT";; *) echo "GAGAL Skrip Google" | tee -a "$OUT"; FAIL=1;; esac
+          HIST=$(curl -sS -L --max-time 40 "https://bukukasaud.vercel.app/api/log?t=$(date +%s)" || true)
+          case "$HIST" in *'"ok":true'*) echo "OK    Isi riwayat admin terbaca" | tee -a "$OUT";; *) echo "GAGAL Isi riwayat admin" | tee -a "$OUT"; FAIL=1;; esac
+          echo "HASIL=$FAIL" >> "$OUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          if ! git diff --cached --quiet; then
+            if [ "$FAIL" = "0" ]; then git commit -m "Cek kesehatan mingguan: semua OK"; else git commit -m "Cek kesehatan mingguan: ada yang GAGAL"; fi
+            git push
+          fi
+          exit "$FAIL"

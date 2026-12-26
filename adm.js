@@ -1,0 +1,5 @@
+(function(){var D=document;function p(n){return('0'+n).slice(-2)}function cap(s){return s.split(' ').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(' ')}
+function ui(){var gr=D.getElementById('gr');if(!gr)return;var m=typeof ADM==='string'?ADM:'';if(!m){gr.textContent='Buku Kas SI AUD';return}var d=new Date();gr.textContent=p(d.getHours())+':'+p(d.getMinutes())+', waktu untuk apa, '+cap(m)+'?'}
+window.render=(function(r){return function(){r.apply(this,arguments);try{ui()}catch(e){}}})(render);setInterval(ui,20000);
+window.histR=(function(r){return function(a){try{var m=null;(a||[]).forEach(function(o){if(!m||o.t>m.t)m=o});window.__ad=m;window.__ld=1}catch(e){}r.apply(this,arguments);window.stamp()}})(histR);
+window.stamp=function(){var a=window.__ad;if(!a){say(window.__ld?'Update terakhir admin: belum ada riwayat':'Update terakhir admin: memuat...');return}var d=new Date(a.t);say('Update terakhir admin: '+d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+', '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' oleh '+(a.by||'admin'))};ui()})();

@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Buku Kas SI AUD",
+  "short_name": "Buku Kas",
+  "description": "Buku kas SI AUD untuk admin.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#141A2A",
+  "theme_color": "#141A2A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

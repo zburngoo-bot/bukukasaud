@@ -34,7 +34,7 @@ fetch('orig.html',{cache:'no-store'}).then(r=>r.text()).then(t=>{const P=[
 [`fetch("/api/log",{method:"POST"`,`fetch("https://bukukasaud.vercel.app/api/log",{method:"POST"`],
 [`fetch("/api/log",{cache:"no-store"})`,`fetch("https://bukukasaud.vercel.app/api/log",{cache:"no-store"})`],
 [` if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:\"Dashboard Kas SI AUD\"});return}catch(e){if(e&&e.name===\"AbortError\")return}}
- const a=document.createElement(\"a\");a.href=im.src;a.download=fn;document.body.append(a);a.click();a.remove()}`,` const __sh=navigator.canShare&&navigator.canShare({files:[f]});let __ok=false;if(__sh){try{await Promise.race([navigator.share({files:[f],title:\"Dashboard Kas SI AUD\"}),new Promise((_,rj)=>setTimeout(()=>rj(new Error(\"to\")),8000))]);__ok=true}catch(e){if(e&&e.name===\"AbortError\")return}}if(!__ok){const a=document.createElement(\"a\");a.href=im.src;a.download=fn;document.body.append(a);a.click();a.remove()}`],
+ const a=document.createElement(\"a\");a.href=im.src;a.download=fn;document.body.append(a);a.click();a.remove()}`,` const __sh=navigator.canShare&&navigator.canShare({files:[f]});let __ok=false;if(__sh){try{await Promise.race([navigator.share({files:[f],title:\"Dashboard Kas SI AUD\"}),new Promise((_,rj)=>setTimeout(()=>rj(new Error(\"to\")),8000))]);__ok=true}catch(e){if(e&&e.name===\"AbortError\")return}}if(!__ok){const a=document.createElement(\"a\");a.href=im.src;a.download=fn;document.body.append(a);a.click();a.remove()}}`],
 ];
 for(const[a,b]of P)t=t.split(a).join(b);document.open();document.write(t);document.close()}).catch(()=>{location.replace('orig.html')});
 </script></body></html>
